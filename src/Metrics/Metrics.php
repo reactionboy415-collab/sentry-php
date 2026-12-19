@@ -9,6 +9,7 @@ use Sentry\Metrics\Types\CounterMetric;
 use Sentry\Metrics\Types\DistributionMetric;
 use Sentry\Metrics\Types\GaugeMetric;
 use Sentry\SentrySdk;
+
 use Sentry\Unit;
 
 class Metrics
@@ -41,6 +42,10 @@ class Metrics
         array $attributes = [],
         ?Unit $unit = null
     ): void {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(
             CounterMetric::TYPE,
             $name,
@@ -60,6 +65,10 @@ class Metrics
         array $attributes = [],
         ?Unit $unit = null
     ): void {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(
             DistributionMetric::TYPE,
             $name,
@@ -79,6 +88,10 @@ class Metrics
         array $attributes = [],
         ?Unit $unit = null
     ): void {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(
             GaugeMetric::TYPE,
             $name,
@@ -90,6 +103,10 @@ class Metrics
 
     public function flush(): ?EventId
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return null;
+        }
+
         return $this->aggregator()->flush();
     }
 
