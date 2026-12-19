@@ -34,6 +34,10 @@ class Logs
      */
     public function trace(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::trace(), $message, $values, $attributes);
     }
 
@@ -44,6 +48,10 @@ class Logs
      */
     public function debug(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::debug(), $message, $values, $attributes);
     }
 
@@ -54,6 +62,10 @@ class Logs
      */
     public function info(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::info(), $message, $values, $attributes);
     }
 
@@ -64,6 +76,10 @@ class Logs
      */
     public function warn(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::warn(), $message, $values, $attributes);
     }
 
@@ -74,6 +90,10 @@ class Logs
      */
     public function error(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::error(), $message, $values, $attributes);
     }
 
@@ -84,6 +104,10 @@ class Logs
      */
     public function fatal(string $message, array $values = [], array $attributes = []): void
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return;
+        }
+
         $this->aggregator()->add(LogLevel::fatal(), $message, $values, $attributes);
     }
 
@@ -92,6 +116,10 @@ class Logs
      */
     public function flush(): ?EventId
     {
+        if (SentrySdk::getCurrentHub()->getClient() === null) {
+            return null;
+        }
+
         return $this->aggregator()->flush();
     }
 
