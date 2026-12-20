@@ -100,6 +100,11 @@ final class Dsn
 
         $segmentPaths = explode('/', $parsedDsn['path']);
         $projectId = array_pop($segmentPaths);
+
+        if ($projectId === '') {
+            throw new \InvalidArgumentException(\sprintf('The "%s" DSN is invalid.', $value));
+        }
+
         $lastSlashPosition = strrpos($parsedDsn['path'], '/');
         $path = $parsedDsn['path'];
 
